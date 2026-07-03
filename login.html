@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In — Go Bus</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+<div class="container top-bar">
+  <a href="index.html" class="brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6M16 6v6M3 12h18v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5Z M5 18v2M19 18v2M3 12l1-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2l1 6"/></svg>
+    Go Bus
+  </a>
+</div>
+
+<div class="auth-wrap">
+  <div class="auth-card">
+
+    <div id="login-panel">
+      <h1>Welcome Back</h1>
+      <p>Access your Go Bus account and trips</p>
+
+      <div class="form-error" id="login-error">Enter a valid email/phone and password to continue.</div>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="login-id">Email or Phone Number</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input type="text" id="login-id" placeholder="Enter email or phone" value="julian.dash@example.com">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <label for="login-pass">Password</label>
+            <a href="#" class="link-inline">Forgot Password?</a>
+          </div>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="login-pass" placeholder="Enter password" value="secret123">
+            <button type="button" class="toggle-visibility" data-target="login-pass">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          Login to Account
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </form>
+
+      <div class="divider">Or continue with</div>
+
+      <p class="auth-footer-text">Don't have an account? <a href="#" id="show-signup">Sign Up</a></p>
+    </div>
+
+    <div id="signup-panel" style="display:none;">
+      <h1>Create Account</h1>
+      <p>Book faster with a free Go Bus account</p>
+
+      <form id="signup-form">
+        <div class="field">
+          <label for="signup-name">Full Name</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input type="text" id="signup-name" placeholder="Enter full name" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="signup-email">Email Address</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+            <input type="email" id="signup-email" placeholder="Enter email" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="signup-pass">Password</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="signup-pass" placeholder="Create password" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">
+          Create Account
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </form>
+
+      <p class="auth-footer-text" style="margin-top:24px;">Already have an account? <a href="#" id="show-login">Log In</a></p>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  document.getElementById("show-signup").addEventListener("click", (e) => {
+    e.preventDefault();
+    document.getElementById("login-panel").style.display = "none";
+    document.getElementById("signup-panel").style.display = "block";
+  });
+  document.getElementById("show-login").addEventListener("click", (e) => {
+    e.preventDefault();
+    document.getElementById("signup-panel").style.display = "none";
+    document.getElementById("login-panel").style.display = "block";
+  });
+
+  document.getElementById("toggle-visibility") // no-op guard
+  document.querySelectorAll(".toggle-visibility").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const input = document.getElementById(btn.dataset.target);
+      input.type = input.type === "password" ? "text" : "password";
+    });
+  });
+
+  document.getElementById("login-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const id = document.getElementById("login-id").value.trim();
+    const pass = document.getElementById("login-pass").value.trim();
+    const err = document.getElementById("login-error");
+    if (!id || !pass) {
+      err.classList.add("show");
+      return;
+    }
+    err.classList.remove("show");
+    const name = id.includes("@") ? id.split("@")[0].replace(/[._]/g, " ") : "Julian Dash";
+    const prettyName = name.split(" ").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ") || "Julian Dash";
+    GoBus.setSession({ name: prettyName === "" ? "Julian Dash" : prettyName, email: id.includes("@") ? id : "julian.dash@example.com", phone: "+1 (555) 000-1234", tier: "Frequent Traveler (Gold)" });
+    GoBus.toast("Welcome back!");
+    setTimeout(() => window.location.href = "my-account.html", 500);
+  });
+
+  document.getElementById("signup-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("signup-name").value.trim() || "Julian Dash";
+    const email = document.getElementById("signup-email").value.trim() || "julian.dash@example.com";
+    GoBus.setSession({ name, email, phone: "+1 (555) 000-1234", tier: "New Member" });
+    GoBus.toast("Account created!");
+    setTimeout(() => window.location.href = "my-account.html", 500);
+  });
+</script>
+</body>
+</html>

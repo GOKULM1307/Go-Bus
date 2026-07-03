@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment — Go Bus</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6M16 6v6M3 12h18v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5Z M5 18v2M19 18v2M3 12l1-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2l1 6"/></svg>
+      Go Bus
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">Search</a>
+      <a href="seat-selection.html">Bookings</a>
+      <a href="my-bookings.html">Schedule</a>
+    </nav>
+    <div class="header-actions" data-auth-slot="app"></div>
+  </div>
+</header>
+
+<div class="trip-banner">
+  <div class="container">
+    <div class="trip-route">
+      <div class="route-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+      <div>
+        <h2>Secure Payment</h2>
+        <p id="route-sub">Complete your booking to confirm your seats</p>
+      </div>
+    </div>
+    <div class="bus-type-chip">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+      256-bit SSL Encrypted
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="payment-steps">
+    <div class="step done"><span class="step-dot">✓</span> Seats</div>
+    <div class="sep"></div>
+    <div class="step active"><span class="step-dot">2</span> Payment</div>
+    <div class="sep"></div>
+    <div class="step"><span class="step-dot">3</span> Confirmation</div>
+  </div>
+</div>
+
+<div class="container payment-layout">
+  <div>
+    <div class="pay-card">
+      <h3>Choose Payment Method</h3>
+      <div class="method-tabs">
+        <button class="method-tab active" data-method="upi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          UPI
+        </button>
+        <button class="method-tab" data-method="card">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          Card
+        </button>
+        <button class="method-tab" data-method="netbanking">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="10" width="18" height="10" rx="1"/><path d="M3 10 12 3l9 7"/><line x1="7" y1="14" x2="7" y2="16"/><line x1="12" y1="14" x2="12" y2="16"/><line x1="17" y1="14" x2="17" y2="16"/></svg>
+          Net Banking
+        </button>
+        <button class="method-tab" data-method="wallet">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M17 12h4v4h-4a2 2 0 0 1 0-4Z"/></svg>
+          Wallet
+        </button>
+      </div>
+
+      <div class="method-panel active" id="panel-upi">
+        <div class="upi-apps">
+          <label class="upi-app"><input type="radio" name="upi-app" checked> Google Pay</label>
+          <label class="upi-app"><input type="radio" name="upi-app"> PhonePe</label>
+          <label class="upi-app"><input type="radio" name="upi-app"> Paytm UPI</label>
+        </div>
+        <div class="field">
+          <label for="upi-id">UPI ID</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <input type="text" id="upi-id" placeholder="yourname@upi" value="julian@okhdfcbank">
+          </div>
+        </div>
+      </div>
+
+      <div class="method-panel" id="panel-card">
+        <div class="field">
+          <label for="card-number">Card Number</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19">
+          </div>
+        </div>
+        <div class="field">
+          <label for="card-name">Name on Card</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input type="text" id="card-name" placeholder="Julian Dash">
+          </div>
+        </div>
+        <div class="card-row">
+          <div class="field">
+            <label for="card-expiry">Expiry Date</label>
+            <div class="input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5">
+            </div>
+          </div>
+          <div class="field">
+            <label for="card-cvv">CVV</label>
+            <div class="input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input type="password" id="card-cvv" placeholder="•••" maxlength="3">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="method-panel" id="panel-netbanking">
+        <div class="bank-grid">
+          <label class="bank-item"><input type="radio" name="bank" checked> HDFC Bank</label>
+          <label class="bank-item"><input type="radio" name="bank"> ICICI Bank</label>
+          <label class="bank-item"><input type="radio" name="bank"> SBI</label>
+          <label class="bank-item"><input type="radio" name="bank"> Axis Bank</label>
+          <label class="bank-item"><input type="radio" name="bank"> Kotak Bank</label>
+          <label class="bank-item"><input type="radio" name="bank"> Other Banks</label>
+        </div>
+      </div>
+
+      <div class="method-panel" id="panel-wallet">
+        <div class="wallet-item"><span>Paytm Wallet</span><span class="balance">Balance ₹2,340</span></div>
+        <div class="wallet-item"><span>Amazon Pay</span><span class="balance">Balance ₹850</span></div>
+        <div class="wallet-item"><span>Mobikwik</span><span class="balance">Balance ₹120</span></div>
+      </div>
+
+      <p class="secure-note">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+        Your payment information is encrypted and processed securely by Go Bus.
+      </p>
+    </div>
+
+    <div class="pay-card offers-card">
+      <h3>Available Offers</h3>
+      <p class="sub">Apply a coupon code or pick one of the offers below.</p>
+
+      <div class="coupon-row">
+        <input type="text" id="coupon-input" placeholder="Enter coupon code">
+        <button class="btn btn-outline" id="apply-coupon-btn">Apply</button>
+      </div>
+
+      <div class="offer-item" data-code="FIRSTGO" data-type="percent" data-value="15">
+        <div class="offer-left">
+          <div class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3H4a1 1 0 0 0-1 1v5.59a2 2 0 0 0 .59 1.41l9.58 9.59a2 2 0 0 0 2.82 0l4.6-4.6a2 2 0 0 0 0-2.58Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div>
+          <div>
+            <div class="offer-title">15% Off First Trip <code>FIRSTGO</code></div>
+            <div class="offer-desc">Get 15% off (up to ₹300) on your first Go Bus booking.</div>
+          </div>
+        </div>
+        <button class="offer-apply-btn">Apply</button>
+      </div>
+
+      <div class="offer-item" data-code="HDFC10" data-type="percent" data-value="10">
+        <div class="offer-left">
+          <div class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+          <div>
+            <div class="offer-title">10% Instant Discount <code>HDFC10</code></div>
+            <div class="offer-desc">On HDFC Bank Credit &amp; Debit Cards. Up to ₹200 off.</div>
+          </div>
+        </div>
+        <button class="offer-apply-btn">Apply</button>
+      </div>
+
+      <div class="offer-item" data-code="WALLET50" data-type="flat" data-value="50">
+        <div class="offer-left">
+          <div class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M17 12h4v4h-4a2 2 0 0 1 0-4Z"/></svg></div>
+          <div>
+            <div class="offer-title">Flat ₹50 Cashback <code>WALLET50</code></div>
+            <div class="offer-desc">Pay using any wallet and get flat ₹50 cashback.</div>
+          </div>
+        </div>
+        <button class="offer-apply-btn">Apply</button>
+      </div>
+
+      <div class="offer-item" data-code="WEEKEND20" data-type="percent" data-value="20">
+        <div class="offer-left">
+          <div class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <div>
+            <div class="offer-title">Weekend Special 20% Off <code>WEEKEND20</code></div>
+            <div class="offer-desc">Valid on bookings for Friday–Sunday departures. Up to ₹400 off.</div>
+          </div>
+        </div>
+        <button class="offer-apply-btn">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pay-summary">
+    <div class="pay-card">
+      <h3>Order Summary</h3>
+
+      <div class="trip-mini">
+        <div><b id="sum-from">—</b><br><small id="sum-from-sub" style="color:var(--ink-500);"></small></div>
+        <span class="arrow">→</span>
+        <div style="text-align:right;"><b id="sum-to">—</b><br><small id="sum-to-sub" style="color:var(--ink-500);"></small></div>
+      </div>
+
+      <div class="summary-block">
+        <div class="label">Selected Seats</div>
+        <div class="selected-seats-row" id="sum-seats"></div>
+      </div>
+
+      <div class="fare-box">
+        <div class="fare-row"><span>Base Fare (<span id="sum-seat-count">0</span> Seats)</span><span id="sum-base">₹0</span></div>
+        <div class="fare-row"><span>Tax &amp; Fees</span><span id="sum-tax">₹0</span></div>
+        <div class="fare-row discount-row" id="discount-row" style="display:none;"><span id="discount-label">Coupon Discount</span><span id="sum-discount">-₹0</span></div>
+        <div class="pay-total-line"><span>Total Payable</span><b id="sum-total">₹0</b></div>
+      </div>
+
+      <div class="savings-banner" id="savings-banner" style="display:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3H4a1 1 0 0 0-1 1v5.59a2 2 0 0 0 .59 1.41l9.58 9.59a2 2 0 0 0 2.82 0l4.6-4.6a2 2 0 0 0 0-2.58Z"/></svg>
+        <span id="savings-text"></span>
+      </div>
+
+      <button class="btn btn-primary btn-block" id="pay-btn">Pay <span id="pay-btn-amount">₹0</span></button>
+      <p class="secure-note" style="justify-content:center;margin-top:14px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+        Safe &amp; secure payments in INR
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  const pending = GoBus.getPendingBooking();
+  if (!pending) {
+    GoBus.toast("No booking in progress — pick your seats first");
+    setTimeout(() => window.location.href = "seat-selection.html", 900);
+  }
+
+  let appliedOffer = null; // {code, type, value}
+
+  function init() {
+    if (!pending) return;
+    document.getElementById("route-sub").textContent = `${pending.from} to ${pending.to} • ${pending.seats.length} seat(s) selected`;
+    document.getElementById("sum-from").textContent = pending.from;
+    document.getElementById("sum-from-sub").textContent = pending.fromSub || "";
+    document.getElementById("sum-to").textContent = pending.to;
+    document.getElementById("sum-to-sub").textContent = pending.toSub || "";
+    document.getElementById("sum-seats").innerHTML = pending.seats.map(s => `<span class="seat-chip">${s}</span>`).join("");
+    document.getElementById("sum-seat-count").textContent = pending.seats.length;
+    recalc();
+  }
+
+  function recalc() {
+    const base = pending.baseFare;
+    const tax = pending.taxFee;
+    let discount = 0;
+    const discountRow = document.getElementById("discount-row");
+
+    if (appliedOffer) {
+      discount = appliedOffer.type === "percent"
+        ? Math.round(base * (appliedOffer.value / 100))
+        : appliedOffer.value;
+      discount = Math.min(discount, base + tax - 1);
+      discountRow.style.display = "flex";
+      document.getElementById("discount-label").textContent = `Coupon Discount (${appliedOffer.code})`;
+      document.getElementById("sum-discount").textContent = `-${GoBus.formatINR(discount)}`;
+      document.getElementById("savings-banner").style.display = "flex";
+      document.getElementById("savings-text").textContent = `You're saving ${GoBus.formatINR(discount)} with ${appliedOffer.code}!`;
+    } else {
+      discountRow.style.display = "none";
+      document.getElementById("savings-banner").style.display = "none";
+    }
+
+    const total = base + tax - discount;
+    document.getElementById("sum-base").textContent = GoBus.formatINR(base);
+    document.getElementById("sum-tax").textContent = GoBus.formatINR(tax);
+    document.getElementById("sum-total").textContent = GoBus.formatINR(total);
+    document.getElementById("pay-btn-amount").textContent = GoBus.formatINR(total);
+  }
+
+  init();
+
+  // Payment method tabs
+  document.querySelectorAll(".method-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".method-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".method-panel").forEach(p => p.classList.remove("active"));
+      tab.classList.add("active");
+      document.getElementById("panel-" + tab.dataset.method).classList.add("active");
+    });
+  });
+
+  // Offers: click Apply on a listed offer
+  document.querySelectorAll(".offer-item").forEach(item => {
+    item.querySelector(".offer-apply-btn").addEventListener("click", () => {
+      applyOffer(item.dataset.code, item.dataset.type, Number(item.dataset.value));
+    });
+  });
+
+  function applyOffer(code, type, value) {
+    appliedOffer = { code, type, value };
+    document.querySelectorAll(".offer-item").forEach(i => {
+      const isThis = i.dataset.code === code;
+      i.classList.toggle("applied", isThis);
+      i.querySelector(".offer-apply-btn").textContent = isThis ? "Applied ✓" : "Apply";
+    });
+    document.getElementById("coupon-input").value = code;
+    GoBus.toast(`Coupon ${code} applied!`);
+    recalc();
+  }
+
+  document.getElementById("apply-coupon-btn").addEventListener("click", () => {
+    const code = document.getElementById("coupon-input").value.trim().toUpperCase();
+    const match = Array.from(document.querySelectorAll(".offer-item")).find(i => i.dataset.code === code);
+    if (match) {
+      applyOffer(match.dataset.code, match.dataset.type, Number(match.dataset.value));
+    } else {
+      GoBus.toast("Invalid or expired coupon code");
+    }
+  });
+
+  // Finalize payment
+  document.getElementById("pay-btn").addEventListener("click", () => {
+    if (!pending) return;
+    if (!GoBus.getSession()) { GoBus.toast("Sign in to complete payment"); setTimeout(() => window.location.href = "login.html", 800); return; }
+
+    const btn = document.getElementById("pay-btn");
+    btn.disabled = true;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = "Processing…";
+
+    setTimeout(() => {
+      const today = new Date();
+      const booking = {
+        id: "GB-" + Math.floor(1000000 + Math.random() * 8999999),
+        from: pending.from, fromSub: pending.fromSub,
+        to: pending.to, toSub: pending.toSub,
+        date: String(today.getDate()).padStart(2, "0"),
+        month: today.toLocaleString("en-US", { month: "short" }) + ", " + today.getFullYear(),
+        status: "confirmed",
+        seat: pending.seats.join(", "),
+        busType: pending.busType,
+        meta: "Reporting Time",
+        metaValue: (pending.boarding || "").split(" - ")[1] || "21:30 PM"
+      };
+      GoBus.saveBooking(booking);
+      GoBus.clearPendingBooking();
+      GoBus.toast("Payment successful — booking confirmed!");
+      setTimeout(() => window.location.href = "my-bookings.html", 900);
+    }, 1100);
+  });
+
+  // simple input formatting
+  document.getElementById("card-number")?.addEventListener("input", (e) => {
+    e.target.value = e.target.value.replace(/\D/g, "").replace(/(.{4})/g, "$1 ").trim().slice(0, 19);
+  });
+  document.getElementById("card-expiry")?.addEventListener("input", (e) => {
+    let v = e.target.value.replace(/\D/g, "").slice(0, 4);
+    if (v.length > 2) v = v.slice(0, 2) + "/" + v.slice(2);
+    e.target.value = v;
+  });
+</script>
+</body>
+</html>

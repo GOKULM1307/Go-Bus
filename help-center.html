@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help Center — Go Bus</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6M16 6v6M3 12h18v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5Z M5 18v2M19 18v2M3 12l1-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2l1 6"/></svg>
+      Go Bus
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="my-bookings.html">My Bookings</a>
+      <a href="help-center.html" class="active">Help</a>
+      <a href="my-account.html">Account</a>
+    </nav>
+    <div class="header-actions" data-auth-slot="app"></div>
+  </div>
+</header>
+
+<section class="help-hero">
+  <div class="container">
+    <h1>How can we help you today?</h1>
+    <p>Search our knowledge base for instant answers about bookings, refunds, and onboard services.</p>
+    <div class="help-search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" id="faq-search" placeholder="Search for FAQs, topics, or keywords...">
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="help-topics">
+    <div class="topic-card">
+      <div class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M2 12h20"/></svg></div>
+      <h3>Booking &amp; Cancellations</h3>
+      <p>Manage your reservations, change travel dates, or cancel tickets with ease.</p>
+      <a href="#" class="topic-link">› How to book a ticket</a>
+      <a href="#" class="topic-link">› Cancellation policy</a>
+    </div>
+    <div class="topic-card">
+      <div class="icon-badge" style="background:var(--orange-50);color:var(--orange-500);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg></div>
+      <h3>Refunds</h3>
+      <p>Status of your refund and credit notes.</p>
+    </div>
+    <div class="topic-card">
+      <div class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19.5 8a1.5 1.5 0 1 1 0 3"/></svg></div>
+      <h3>Account</h3>
+      <p>Profile, security, and preferences.</p>
+    </div>
+  </div>
+
+  <div class="amenities-card">
+    <div>
+      <div class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6M16 6v6M3 12h18v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5Z M5 18v2M19 18v2M3 12l1-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2l1 6"/></svg></div>
+      <h3>Onboard Services &amp; Amenities</h3>
+      <p>Discover what's waiting for you on your journey. From complimentary Wi-Fi and power outlets to our premium reclining seats and baggage allowance policies.</p>
+      <div class="chip-row">
+        <span class="chip">Wi-Fi Guide</span>
+        <span class="chip">Luggage Limits</span>
+        <span class="chip">Food &amp; Drinks</span>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?q=80&w=800&auto=format&fit=crop" alt="Passengers enjoying onboard amenities">
+  </div>
+
+  <section class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list" id="faq-list">
+      <div class="faq-item">
+        <button class="faq-question">
+          How do I change my booking?
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer"><p>Go to My Bookings, open the trip you'd like to change, and select "Modify Trip." Changes are free up to 6 hours before departure, subject to seat availability on the new date.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          What is the baggage allowance?
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer"><p>Each passenger may carry one check-in bag up to 20kg and one cabin bag up to 7kg. Excess baggage can be added during checkout for a small fee.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          Can I get a refund if I miss my bus?
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer"><p>Missed departures aren't eligible for a refund by default, but you can rebook the next available bus at a discounted rate within 24 hours of your original departure.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-band">
+    <div>
+      <h2>Still need help?</h2>
+      <p>Our customer support team is available 24/7 to assist you with any questions or concerns you might have.</p>
+
+      <div class="contact-row">
+        <div class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></div>
+        <div>
+          <h4>Email Support</h4>
+          <b>support@gobus.travel</b>
+          <span>Response within 2 hours</span>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></div>
+        <div>
+          <h4>Phone Support</h4>
+          <b>+1 (800) GO-BUS-TR</b>
+          <span>Mon - Sun, 24/7</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-card">
+      <div class="field">
+        <label for="topic">Subject</label>
+        <select id="topic">
+          <option>Select a topic</option>
+          <option>Booking issue</option>
+          <option>Refund status</option>
+          <option>Account help</option>
+          <option>Onboard experience</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="How can we help?"></textarea>
+      </div>
+      <button class="btn btn-primary btn-block" id="send-message">Send Message</button>
+    </div>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6M16 6v6M3 12h18v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5Z M5 18v2M19 18v2M3 12l1-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2l1 6"/></svg>
+          Go Bus
+        </div>
+        <p>Connecting people and places with reliability, efficiency, and clarity since 2010.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Go Bus. Reliable. Efficient. Clear.</span>
+      <div class="footer-social">
+        <a href="#" aria-label="Website"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg></a>
+        <a href="#" aria-label="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  document.querySelectorAll(".faq-question").forEach(q => {
+    q.addEventListener("click", () => {
+      const item = q.closest(".faq-item");
+      const answer = item.querySelector(".faq-answer");
+      const isOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item.open").forEach(o => {
+        o.classList.remove("open");
+        o.querySelector(".faq-answer").style.maxHeight = null;
+      });
+      if (!isOpen) {
+        item.classList.add("open");
+        answer.style.maxHeight = answer.scrollHeight + "px";
+      }
+    });
+  });
+
+  document.getElementById("faq-search").addEventListener("input", (e) => {
+    const term = e.target.value.trim().toLowerCase();
+    document.querySelectorAll(".faq-item").forEach(item => {
+      const text = item.textContent.toLowerCase();
+      item.classList.toggle("hidden", term.length > 0 && !text.includes(term));
+    });
+  });
+
+  document.getElementById("send-message").addEventListener("click", () => {
+    const msg = document.getElementById("message").value.trim();
+    if (!msg) { GoBus.toast("Please enter a message"); return; }
+    GoBus.toast("Message sent — we'll reply within 2 hours");
+    document.getElementById("message").value = "";
+    document.getElementById("topic").selectedIndex = 0;
+  });
+</script>
+</body>
+</html>

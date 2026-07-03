@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Bookings — Go Bus</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6M16 6v6M3 12h18v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5Z M5 18v2M19 18v2M3 12l1-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2l1 6"/></svg>
+      Go Bus
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="my-bookings.html" class="active">My Bookings</a>
+      <a href="help-center.html">Help</a>
+      <a href="my-account.html">Account</a>
+    </nav>
+    <div class="header-actions" data-auth-slot="app"></div>
+  </div>
+</header>
+
+<div class="page-shell">
+  <div class="container">
+    <div class="page-head-row">
+      <div>
+        <h1 class="page-title" style="margin-bottom:0;">My Bookings</h1>
+        <p class="subtitle">Manage your upcoming and past bus journeys.</p>
+      </div>
+      <div class="tab-toggle">
+        <button class="active" data-tab="upcoming">Upcoming</button>
+        <button data-tab="past">Past Trips</button>
+      </div>
+    </div>
+
+    <div class="bookings-layout" style="margin-top:28px;">
+      <aside>
+        <div class="filter-card">
+          <h4>Filter by Status</h4>
+          <label class="checkbox-row"><input type="checkbox" checked data-status="confirmed"> Confirmed</label>
+          <label class="checkbox-row"><input type="checkbox" checked data-status="completed"> Completed</label>
+          <label class="checkbox-row"><input type="checkbox" data-status="cancelled"> Cancelled</label>
+        </div>
+        <div class="promo-card">
+          <h4>Need a new ride?</h4>
+          <p>Book your next journey with 20% off using code GOBUS20.</p>
+          <a href="index.html" class="btn btn-white btn-block">Book Now</a>
+        </div>
+      </aside>
+
+      <div id="ticket-list"></div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6M16 6v6M3 12h18v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5Z M5 18v2M19 18v2M3 12l1-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2l1 6"/></svg>
+          Go Bus
+        </div>
+        <p>Providing reliable and efficient bus travel solutions across the country since 2018.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#">About Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Support Center</a>
+      </div>
+      <div class="footer-col">
+        <h4>&nbsp;</h4>
+        <a href="#">Careers</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact Us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Go Bus. Reliable. Efficient. Clear.</span>
+      <div class="footer-social">
+        <a href="#" aria-label="Website"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg></a>
+        <a href="#" aria-label="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 3.9M15.4 6.5 8.6 10.4"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  if (GoBus.requireAuthRedirect()) {
+    render();
+  }
+
+  document.querySelectorAll(".tab-toggle button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-toggle button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    });
+  });
+  document.querySelectorAll('[data-status]').forEach(cb => cb.addEventListener("change", render));
+
+  function activeTab() {
+    return document.querySelector(".tab-toggle button.active").dataset.tab;
+  }
+
+  function iconFor(status) {
+    if (status === "confirmed") return `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>`;
+    if (status === "completed") return `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/></svg>`;
+    return `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`;
+  }
+
+  function render() {
+    const tab = activeTab();
+    const checked = Array.from(document.querySelectorAll('[data-status]:checked')).map(c => c.dataset.status);
+    const all = GoBus.getBookings();
+    const list = document.getElementById("ticket-list");
+
+    const filtered = all.filter(b => {
+      const matchesTab = tab === "upcoming" ? b.status !== "completed" : true;
+      return checked.includes(b.status) && matchesTab;
+    });
+
+    if (filtered.length === 0) {
+      list.innerHTML = `<div class="card" style="padding:48px;text-align:center;color:var(--ink-500);">No bookings match these filters.</div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map(b => `
+      <div class="ticket ${b.status === 'cancelled' ? 'cancelled' : ''}">
+        <div class="ticket-stub">
+          <span class="label">${b.status === 'completed' ? 'Departure' : 'Departure'}</span>
+          <span class="day">${b.date}</span>
+          <span class="month">${b.month}</span>
+          <span class="status-pill ${b.status}">${iconFor(b.status)} ${b.status.charAt(0).toUpperCase() + b.status.slice(1)}</span>
+        </div>
+        <div class="ticket-body">
+          <div class="route-row">
+            <div class="route-cities">
+              <div><h3>${b.from}</h3><small>${b.fromSub}</small></div>
+              <span class="arrow">→</span>
+              <div><h3>${b.to}</h3><small>${b.toSub}</small></div>
+            </div>
+            <div class="route-meta">
+              ${b.amount ? `Ticket Amount<br><b style="text-decoration:line-through;color:var(--ink-500);">₹${b.amount}</b>` : `${b.meta}<br><b>${b.metaValue}</b>`}
+            </div>
+          </div>
+          <div class="ticket-details-row">
+            ${b.status === 'cancelled' ? `<span class="refund-note">${b.metaValue}</span><span></span>` : `
+            <div class="detail-group">
+              <div class="detail-item"><div class="label">Seat Number</div><span>${b.seat}</span></div>
+              <div class="detail-item"><div class="label">Bus Type</div><span>${b.busType}</span></div>
+              <div class="detail-item"><div class="label">Ticket ID</div><span>${b.id}</span></div>
+            </div>
+            <div class="ticket-actions">
+              <button class="icon-btn" title="Download"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+              ${b.status === 'confirmed' ? `<button class="btn btn-primary">View Details</button>` : `<button class="btn btn-secondary">Invoice</button>`}
+            </div>`}
+            ${b.status === 'cancelled' ? `<a href="help-center.html" class="link-inline">Support Details</a>` : ''}
+          </div>
+        </div>
+      </div>
+    `).join("");
+  }
+</script>
+</body>
+</html>

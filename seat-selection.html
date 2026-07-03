@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Select Seats — Go Bus</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6M16 6v6M3 12h18v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5Z M5 18v2M19 18v2M3 12l1-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2l1 6"/></svg>
+      Go Bus
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">Search</a>
+      <a href="seat-selection.html" class="active">Bookings</a>
+      <a href="my-bookings.html">Schedule</a>
+    </nav>
+    <div class="header-actions" data-auth-slot="app"></div>
+  </div>
+</header>
+
+<div class="trip-banner">
+  <div class="container">
+    <div class="trip-route">
+      <div class="route-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6M16 6v6M3 12h18v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5Z M5 18v2M19 18v2M3 12l1-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2l1 6"/></svg></div>
+      <div>
+        <h2 id="route-title">Bengaluru <span class="arrow">→</span> Hyderabad</h2>
+        <p>Friday, 24 May 2024 • 21:30 PM Departure</p>
+      </div>
+    </div>
+    <div class="bus-type-chip">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      Scania Multi-Axle AC Sleeper (2+1)
+    </div>
+  </div>
+</div>
+
+<div class="container seat-layout">
+  <div class="seat-map-card">
+    <div class="seat-map-head">
+      <h3>Select Your Seats</h3>
+      <div class="legend">
+        <div class="legend-item"><span class="legend-swatch"></span> Available</div>
+        <div class="legend-item"><span class="legend-swatch selected"></span> Selected</div>
+        <div class="legend-item"><span class="legend-swatch female"></span> Female Only</div>
+        <div class="legend-item"><span class="legend-swatch reserved"></span> Reserved</div>
+      </div>
+    </div>
+
+    <div class="bus-frame">
+      <div class="bus-frame-top">
+        <div class="driver-col">
+          <div class="driver-wheel"></div>
+          Driver
+        </div>
+        <div class="entrance-col">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M12 4v18"/></svg>
+          Entrance
+        </div>
+      </div>
+      <div class="hr-dashed"></div>
+
+      <div class="seat-row" id="row-u"></div>
+      <div class="seat-row" id="row-m" style="grid-template-columns:repeat(6,1fr);max-width:64%;"></div>
+      <div style="height:40px;"></div>
+      <div class="seat-row" id="row-l"></div>
+    </div>
+
+    <div class="hint-bar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M15.09 14c.18-1 .84-1.85 1.6-2.6A6 6 0 1 0 6.3 11.4c.76.75 1.42 1.6 1.6 2.6"/></svg>
+      Click on a seat to select or deselect. You can select up to 6 seats at once.
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <h3>Booking Summary</h3>
+
+    <div class="summary-block">
+      <div class="label">Selected Seats</div>
+      <div class="selected-seats-row" id="selected-seats-row">
+        <span style="font-size:13px;color:var(--ink-400);">None selected</span>
+      </div>
+    </div>
+
+    <div class="summary-block select-wrap">
+      <div class="label">Boarding Point</div>
+      <select id="boarding">
+        <option>Majestic Bus Station - 21:30 PM</option>
+        <option>Electronic City - 22:00 PM</option>
+        <option>Silk Board - 22:15 PM</option>
+      </select>
+    </div>
+
+    <div class="summary-block select-wrap">
+      <div class="label">Dropping Point</div>
+      <select id="dropping">
+        <option>Gachibowli - 06:30 AM</option>
+        <option>MGBS Station - 06:00 AM</option>
+        <option>Ameerpet - 06:45 AM</option>
+      </select>
+    </div>
+
+    <div class="fare-box">
+      <div class="fare-row"><span>Base Fare (<span id="seat-count">0</span> Seats)</span><span id="base-fare">₹0.00</span></div>
+      <div class="fare-row"><span>Tax &amp; Fees</span><span id="tax-fee">₹0.00</span></div>
+      <div class="fare-row total"><span>Total Amount</span><b id="total-fare">₹0.00</b></div>
+    </div>
+
+    <button class="btn btn-primary btn-block" id="proceed-btn">Proceed to Payment</button>
+
+    <div class="offer-box">
+      <h4>Limited Offer</h4>
+      <p>Get 15% Off on your first trip! Use code: <code>FIRSTGO</code></p>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  const PARAMS = new URLSearchParams(window.location.search);
+  const FROM = PARAMS.get("from") || "Bengaluru";
+  const TO = PARAMS.get("to") || "Hyderabad";
+  document.getElementById("route-title").innerHTML = `${FROM} <span class="arrow">→</span> ${TO}`;
+
+  const FARE_PER_SEAT = 1200;
+  const RESERVED = ["U2", "M5"];
+  const FEMALE_ONLY = ["U6"];
+  let selected = new Set(["M3", "L5"]); // preselected to mirror the reference design
+
+  function buildRow(rowId, prefix, count) {
+    const el = document.getElementById(rowId);
+    el.innerHTML = "";
+    for (let i = 1; i <= count; i++) {
+      const id = `${prefix}${i}`;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "seat";
+      btn.textContent = id;
+      btn.dataset.seat = id;
+      if (RESERVED.includes(id)) btn.classList.add("reserved");
+      else if (FEMALE_ONLY.includes(id)) btn.classList.add("female");
+      if (selected.has(id)) btn.classList.add("selected");
+      btn.addEventListener("click", () => toggleSeat(id, btn));
+      el.appendChild(btn);
+    }
+  }
+
+  function toggleSeat(id, btn) {
+    if (btn.classList.contains("reserved")) return;
+    if (selected.has(id)) {
+      selected.delete(id);
+      btn.classList.remove("selected");
+      if (FEMALE_ONLY.includes(id)) btn.classList.add("female");
+    } else {
+      if (selected.size >= 6) { GoBus.toast("You can select up to 6 seats"); return; }
+      selected.add(id);
+      btn.classList.remove("female");
+      btn.classList.add("selected");
+    }
+    renderSummary();
+  }
+
+  function renderSummary() {
+    const row = document.getElementById("selected-seats-row");
+    const seats = Array.from(selected);
+    row.innerHTML = seats.length
+      ? seats.map(s => `<span class="seat-chip">${s}</span>`).join("")
+      : `<span style="font-size:13px;color:var(--ink-400);">None selected</span>`;
+
+    const base = seats.length * FARE_PER_SEAT;
+    const tax = Math.round(base * 0.05);
+    const total = base + tax;
+    document.getElementById("seat-count").textContent = seats.length;
+    document.getElementById("base-fare").textContent = `₹${base.toLocaleString("en-IN")}.00`;
+    document.getElementById("tax-fee").textContent = `₹${tax.toLocaleString("en-IN")}.00`;
+    document.getElementById("total-fare").textContent = `₹${total.toLocaleString("en-IN")}.00`;
+  }
+
+  buildRow("row-u", "U", 10);
+  buildRow("row-m", "M", 6);
+  buildRow("row-l", "L", 10);
+  renderSummary();
+
+  document.getElementById("proceed-btn").addEventListener("click", () => {
+    if (selected.size === 0) { GoBus.toast("Select at least one seat"); return; }
+    if (!GoBus.getSession()) { GoBus.toast("Sign in to complete booking"); setTimeout(() => window.location.href = "login.html", 800); return; }
+
+    const seats = Array.from(selected);
+    const base = seats.length * FARE_PER_SEAT;
+    const tax = Math.round(base * 0.05);
+
+    GoBus.setPendingBooking({
+      from: FROM, fromSub: document.getElementById("boarding").value.split(" - ")[0],
+      to: TO, toSub: document.getElementById("dropping").value.split(" - ")[0],
+      boarding: document.getElementById("boarding").value,
+      dropping: document.getElementById("dropping").value,
+      seats: seats,
+      busType: "AC Sleeper 2+1",
+      baseFare: base,
+      taxFee: tax
+    });
+    window.location.href = "payment.html";
+  });
+</script>
+</body>
+</html>
